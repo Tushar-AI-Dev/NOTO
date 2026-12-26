@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-source-serif), ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-surface-subtle: var(--bg-surface-subtle);
+  --color-surface-hover: var(--bg-surface-hover);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-success: var(--success);
+}
+
+:root {
+  --bg-canvas: #faf9f7;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #f4f2ee;
+  --bg-surface-hover: #eeebe5;
+  --border-subtle: #e6e2dc;
+  --border-strong: #d4cfc6;
+  --text-primary: #1a1917;
+  --text-secondary: #57534e;
+  --text-muted: #8a837b;
+  --accent: #2f2a24;
+  --accent-hover: #1a1714;
+  --accent-subtle: #ece8e1;
+  --danger: #b42318;
+  --warning: #b54708;
+  --success: #067647;
+}
+
+.dark {
+  --bg-canvas: #141413;
+  --bg-surface: #1b1b19;
+  --bg-surface-subtle: #232320;
+  --bg-surface-hover: #2c2c28;
+  --border-subtle: #2e2d29;
+  --border-strong: #403e39;
+  --text-primary: #f2f0ec;
+  --text-secondary: #b5b0a8;
+  --text-muted: #7f7a72;
+  --accent: #ebe7df;
+  --accent-hover: #ffffff;
+  --accent-subtle: #2b2925;
+  --danger: #f97066;
+  --warning: #fdb022;
+  --success: #47cd89;
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--border-subtle);
+}
+
+html,
+body {
+  height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar refinement */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Tiptap editor prose styling */
+.noto-editor .ProseMirror {
+  outline: none;
+  min-height: 60vh;
+  color: var(--text-primary);
+  font-size: 1.03125rem;
+  line-height: 1.75;
+}
+
+.noto-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: var(--text-muted);
+  pointer-events: none;
+  height: 0;
+}
+
+.noto-editor .ProseMirror h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+  margin-top: 1.85em;
+  margin-bottom: 0.5em;
+}
+
+.noto-editor .ProseMirror h2 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  margin-top: 1.6em;
+  margin-bottom: 0.45em;
+}
+
+.noto-editor .ProseMirror h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: -0.01em;
+  margin-top: 1.35em;
+  margin-bottom: 0.4em;
+}
+
+.noto-editor .ProseMirror h1:first-child,
+.noto-editor .ProseMirror h2:first-child,
+.noto-editor .ProseMirror h3:first-child {
+  margin-top: 0;
+}
+
+.noto-editor .ProseMirror p {
+  margin-bottom: 0.9em;
+}
+
+.noto-editor .ProseMirror ul,
+.noto-editor .ProseMirror ol {
+  padding-left: 1.5rem;
+  margin-bottom: 1em;
+}
+
+.noto-editor .ProseMirror ul {
+  list-style-type: disc;
+}
+
+.noto-editor .ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.noto-editor .ProseMirror li {
+  margin-bottom: 0.25em;
+}
+
+.noto-editor .ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0;
+}
+
+.noto-editor .ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: 0.35rem;
+}
+
+.noto-editor .ProseMirror ul[data-type="taskList"] li > label {
+  flex: 0 0 auto;
+  margin-top: 0.35rem;
+  user-select: none;
+}
+
+.noto-editor .ProseMirror ul[data-type="taskList"] li > label input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.noto-editor .ProseMirror ul[data-type="taskList"] li > div {
+  flex: 1 1 auto;
+}
+
+.noto-editor .ProseMirror ul[data-type="taskList"] li[data-checked="true"] > div {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.noto-editor .ProseMirror blockquote {
+  border-left: 3px solid var(--border-strong);
+  padding-left: 1rem;
+  margin: 1.25em 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.noto-editor .ProseMirror code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.noto-editor .ProseMirror pre {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 1rem 1.15rem;
+  margin: 1.25em 0;
+  overflow-x: auto;
+}
+
+.noto-editor .ProseMirror pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+.noto-editor .ProseMirror a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.noto-editor .ProseMirror a:hover {
+  text-decoration-color: var(--text-primary);
+}
+
+.noto-editor .ProseMirror mark {
+  background-color: #fde68a;
+  color: #1a1917;
+  border-radius: 2px;
+  padding: 0.05em 0.15em;
+}
+
+.dark .noto-editor .ProseMirror mark {
+  background-color: #854d0e;
+  color: #fef3c7;
+}
+
+.noto-editor .ProseMirror hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 2rem 0;
+}
+
+.noto-editor .ProseMirror img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+  margin: 1.25em 0;
+}
+
+.noto-editor .ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.25em 0;
+  table-layout: fixed;
+  overflow: hidden;
+}
+
+.noto-editor .ProseMirror table td,
+.noto-editor .ProseMirror table th {
+  border: 1px solid var(--border-subtle);
+  padding: 0.55rem 0.75rem;
+  vertical-align: top;
+  position: relative;
+}
+
+.noto-editor .ProseMirror table th {
+  background-color: var(--bg-surface-subtle);
+  font-weight: 600;
+  text-align: left;
+}
+
+.noto-editor .ProseMirror .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  pointer-events: none;
+}
+
+@media print {
+  aside,
+  header,
+  .editor-toolbar-container {
+    display: none !important;
+  }
+}
